@@ -1,0 +1,73 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<section class="shop-page">
+
+    <div class="shop-heading">
+        <div>
+            <h1>Explore Fresh Products</h1>
+            <p>Fresh agricultural products directly from farmers</p>
+        </div>
+    </div>
+
+    <form method="GET" action="{{ url_for('products') }}"
+          class="shop-search">
+        <input type="text"
+               name="search"
+               value="{{ search }}"
+               placeholder="Search for vegetables, fruits, grains...">
+        <button type="submit">Search</button>
+    </form>
+
+    <div class="shop-toolbar">
+        <h2>All Products</h2>
+        <span>{{ products|length }} products available</span>
+    </div>
+
+    <div class="market-grid">
+
+        {% for product in products %}
+
+        
+<div class="market-item">
+
+    <a href="{{ url_for('product_detail', product_id=product.id) }}"
+       class="market-product-link">
+
+        <div class="market-image-box">
+            <img
+                src="{{ url_for('static', filename='uploads/' + product.image) }}"
+                alt="{{ product.product_name }}">
+        </div>
+
+        <div class="market-info">
+
+            <h3 class="market-name">
+                {{ product.product_name }}
+            </h3>
+
+            <div class="market-price">
+                ₹{{ "%.2f"|format(product.price) }}
+                <small>/ kg</small>
+            </div>
+
+            <p class="market-quantity">
+                Available: {{ product.quantity }} kg
+            </p>
+
+        </div>
+
+    </a>
+
+</div>
+
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

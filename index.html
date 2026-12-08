@@ -1,0 +1,248 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<!-- MOVING ANNOUNCEMENT BAR -->
+<div class="home-moving-bar">
+    <div class="moving-text">
+        🌱 Fresh from the Farm &nbsp; • &nbsp;
+        🌾 Buy Directly from Farmers &nbsp; • &nbsp;
+        🥬 Explore Fresh Agricultural Products &nbsp; • &nbsp;
+        🤝 Support Local Farmers &nbsp; • &nbsp;
+        🌱 Fresh from the Farm &nbsp; • &nbsp;
+        🌾 Buy Directly from Farmers &nbsp; • &nbsp;
+    </div>
+</div>
+
+
+
+<!-- PRODUCT CATEGORIES -->
+
+<section class="home-section categories-section">
+
+    <div class="section-heading centered-heading">
+        <div>
+            <span class="section-eyebrow">EXPLORE OUR MARKETPLACE</span>
+            <h2>Shop By Categories</h2>
+            <p>Discover fresh agricultural products.</p>
+        </div>
+    </div>
+
+    <div class="category-grid">
+
+        <a href="{{ url_for('products', category='Fruits') }}"
+           class="category-card fruit-card">
+
+            <span class="category-emoji">🍎</span>
+            <h3>Fruits</h3>
+            <p>Fresh and seasonal fruits.</p>
+            <span class="category-link">Explore Fruits →</span>
+
+        </a>
+
+        <a href="{{ url_for('products', category='Vegetables') }}"
+           class="category-card vegetable-card">
+
+            <span class="category-emoji">🥦</span>
+            <h3>Vegetables</h3>
+            <p>Fresh farm vegetables.</p>
+            <span class="category-link">Explore Vegetables →</span>
+
+        </a>
+
+        <a href="{{ url_for('products', category='Grains') }}"
+           class="category-card grain-card">
+
+            <span class="category-emoji">🌾</span>
+            <h3>Grains</h3>
+            <p>Quality grains and cereals.</p>
+            <span class="category-link">Explore Grains →</span>
+
+        </a>
+
+        <a href="{{ url_for('products', category='Commercial Products') }}"
+           class="category-card commercial-card">
+
+            <span class="category-emoji">🌱</span>
+            <h3>Commercial Products</h3>
+            <p>Cash crops and agricultural produce.</p>
+            <span class="category-link">Explore Products →</span>
+
+        </a>
+
+    </div>
+
+</section>
+
+
+
+<!-- AVAILABLE PRODUCTS -->
+<section class="home-section featured-section">
+
+    <div class="section-heading">
+        <div>
+            <span class="section-eyebrow">FROM OUR FARMERS</span>
+            <h2>Available Products</h2>
+            <p>Explore the latest products on Agriconnect.</p>
+        </div>
+
+        <a href="{{ url_for('products') }}" class="text-link">
+            View All Products →
+        </a>
+    </div>
+
+    <div class="home-product-grid">
+
+        {% for product in products %}
+
+        <a href="{{ url_for('product_detail', product_id=product.id) }}"
+   class="home-product-card">
+
+    <img src="{{ url_for('static', filename='uploads/' + product.image) }}"
+         alt="{{ product.product_name }}"
+         class="home-product-image">
+
+    <div class="home-product-info">
+        <h3>{{ product.product_name }}</h3>
+
+        <h3 class="home-product-price">
+            ₹{{ "%.2f"|format(product.price) }} per kg
+        </h3>
+
+        <p>Available: {{ product.quantity }} kg</p>
+    </div>
+
+</a>
+
+        {% else %}
+
+        <div class="no-home-products">
+            <h3>🌱 Products Coming Soon!</h3>
+            <p>Farmers will upload their products here.</p>
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    <div class="center-action">
+        <a href="{{ url_for('products') }}"
+           class="home-btn home-btn-dark">
+            Browse All Products
+        </a>
+    </div>
+
+</section>
+
+
+<!-- ABOUT US -->
+
+<section class="home-about" id="about">
+
+    <div class="about-visual">
+        <div class="about-emoji">🌱</div>
+    </div>
+
+    <div class="about-copy">
+
+        <span class="section-eyebrow">ABOUT AGRICONNECT</span>
+
+        <h2>A Simpler Way to Connect Farmers and Buyers</h2>
+
+        <p>
+            Agriconnect is an agricultural marketplace designed
+            to help farmers showcase their products online.
+        </p>
+
+        <p>
+            Farmers can register, upload crop details, add prices
+            and quantities, and manage their products.
+        </p>
+
+        <p>
+            Buyers can explore available products and contact
+            farmers directly through WhatsApp.
+        </p>
+
+        <a href="{{ url_for('products') }}" class="text-link">
+            Discover Products →
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- HOW IT WORKS -->
+
+<section class="home-section how-section">
+
+    <div class="section-heading centered-heading">
+        <div>
+            <span class="section-eyebrow">SIMPLE STEPS</span>
+            <h2>How Agriconnect Works</h2>
+            <p>Simple steps for farmers and buyers.</p>
+        </div>
+    </div>
+
+    <div class="how-grid">
+
+        <div class="how-card">
+            <div class="how-icon">👨‍🌾</div>
+            <h3>Farmer Registration</h3>
+            <p>Farmers create an account on Agriconnect.</p>
+        </div>
+
+        <div class="how-card">
+            <div class="how-icon">📸</div>
+            <h3>Upload Products</h3>
+            <p>Farmers upload product photos, prices and quantities.</p>
+        </div>
+
+        <div class="how-card">
+            <div class="how-icon">🛒</div>
+            <h3>Explore Products</h3>
+            <p>Buyers browse available agricultural products.</p>
+        </div>
+
+        <div class="how-card">
+            <div class="how-icon">💬</div>
+            <h3>Contact Farmer</h3>
+            <p>Buyers contact farmers directly through WhatsApp.</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CONTACT US -->
+
+<section class="home-contact" id="contact">
+
+    <div class="contact-content">
+
+        <span class="section-eyebrow">GET IN TOUCH</span>
+
+        <h2>Contact Us</h2>
+
+        <p>
+            Have questions or need assistance?
+            Contact the Agriconnect team.
+            We are happy to help you.
+        </p>
+
+        <div class="contact-details">
+
+            <p>📧 <strong>Email:</strong> manjumh3911@gmail.com</p>
+            <p>📞 <strong>Phone:</strong> 9113017507</p>
+            <p>📍 <strong>Address:</strong> GEC, Dairy Circle Hassan</p>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

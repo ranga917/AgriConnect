@@ -1,0 +1,139 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agriconnect</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+
+
+
+<nav class="navbar">
+
+    <h2>🌾Agriconnect</h2>
+
+    <div>
+
+        {% if session.get('role') == 'farmer' %}
+
+            <a href="{{ url_for('farmer_dashboard') }}">
+                Farmer Dashboard
+            </a>
+
+            <a href="{{ url_for('add_product') }}">
+                Add New Crop
+            </a>
+
+            <a href="{{ url_for('logout') }}">
+                Logout
+            </a>
+
+        {% else %}
+
+            <a href="{{ url_for('index') }}">Home</a>
+
+            <a href="{{ url_for('products') }}">
+                View Products
+            </a>
+
+            <a href="{{ url_for('login') }}">
+                Farmer Login
+            </a>
+
+            <a href="{{ url_for('register') }}">
+                Farmer Register
+            </a>
+
+        {% endif %}
+
+    </div>
+
+</nav>
+
+
+{% with messages = get_flashed_messages() %}
+    {% if messages %}
+        {% for message in messages %}
+            <p class="flash">{{ message }}</p>
+        {% endfor %}
+    {% endif %}
+{% endwith %}
+
+<main>
+    {% block content %}{% endblock %}
+</main>
+
+
+<footer class="site-footer">
+
+   
+<div class="footer-main">
+
+    <!-- BRAND -->
+    <div class="footer-brand">
+        <h2>🌾 AGRICONNECT</h2>
+        <p class="footer-tagline">A website that connects farmers and buyers.</p>
+        <p class="footer-description">
+            Fresh from the farm, directly to your home.
+            Supporting farmers and building a better agricultural future.
+        </p>
+    </div>
+
+    <!-- MARKETPLACE -->
+    <div class="footer-column">
+        <h3>Marketplace</h3>
+        <a href="{{ url_for('index') }}">Home</a>
+        <a href="{{ url_for('products') }}">Browse Products</a>
+    </div>
+
+    <!-- FARMERS -->
+    <div class="footer-column">
+        <h3>For Farmers</h3>
+        <a href="{{ url_for('login') }}">Farmer Login</a>
+        <a href="{{ url_for('register') }}">Register as Farmer</a>
+    </div>
+
+    <!-- ABOUT -->
+    <div class="footer-column">
+        <h3>About Us</h3>
+        <p>Our Mission</p>
+        <p>Supporting Local Farmers</p>
+        <p>Fresh Agricultural Products</p>
+    </div>
+
+    <!-- CONTACT US -->
+    <div class="footer-column footer-contact">
+        <h3>Contact Us</h3>
+        <p>Have questions? We'd love to hear from you.</p>
+
+        <a href="mailto:your-email@example.com">
+            ✉ your-email@example.com
+        </a>
+
+        <a href="tel:+910000000000">
+            ☎ +91 XXXXX XXXXX
+        </a>
+
+        <div class="footer-social">
+            <a href="#" aria-label="Instagram">Instagram ↗</a>
+            <a href="#" aria-label="Facebook">Facebook ↗</a>
+        </div>
+    </div>
+
+</div>
+
+
+    <div class="footer-bottom">
+        <p>© 2026 Agriconnect. All rights reserved.</p>
+        <p>Growing Together 🌱</p>
+    </div>
+
+</footer>
+
+
+</body>
+</html>

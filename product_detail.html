@@ -1,0 +1,80 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<section class="container">
+
+    <a href="{{ url_for('products') }}" class="back-link">
+        ← Back to Products
+    </a>
+
+    <div class="product-detail-card">
+
+        <div class="product-detail-image">
+            <img
+                src="{{ url_for('static', filename='uploads/' + product.image) }}"
+                alt="{{ product.product_name }}"
+            >
+        </div>
+
+        <div class="product-detail-info">
+
+            <h1>{{ product.product_name }}</h1>
+
+            <h2 class="detail-price">
+                ₹{{ product.price }} / kg
+            </h2>
+
+            <p>
+                <strong>Available Quantity:</strong>
+                {{ product.quantity }} kg
+            </p>
+
+            <hr>
+
+            <h3>Product Information</h3>
+
+            <p>
+                {{ product.description or 'No description available.' }}
+            </p>
+
+            <hr>
+
+            <h3>Farmer Contact Information 👨‍🌾</h3>
+
+            <p>
+                <strong>Farmer Name:</strong>
+                {{ product.farmer.name }}
+            </p>
+
+            <p>
+                <strong>Phone:</strong>
+                {{ product.farmer.phone }}
+            </p>
+
+            <p>
+                <strong>Email:</strong>
+                {{ product.farmer.email }}
+            </p>
+
+            <div class="contact-buttons">
+
+                <a class="contact-btn whatsapp"
+                   href="https://wa.me/{{ product.farmer.phone|replace('+', '')|replace(' ', '')|replace('-', '')|replace('(', '')|replace(')', '') }}?text={{ ('Hello, I am interested in your product:' ~ product.product_name)|urlencode }}"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    💬 Contact Farmer on WhatsApp
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
